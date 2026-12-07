@@ -1,7 +1,7 @@
 name: Lunch menu
 on:
   schedule:
-    - cron: "7 6,7 * * 1-5"
+  - cron: "7 6,7 * * 1-5"
   workflow_dispatch:
 jobs:
   send:
