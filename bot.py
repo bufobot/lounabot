@@ -102,13 +102,14 @@ if __name__ == "__main__":
     print(f"Current Tallinn time: {now}")
     print(f"Manual execution: {manual}")
 
-    if not manual and now.weekday() > 4:
-        print("Weekend. Skipping.")
-        sys.exit(0)
+    if not manual:
+        if now.weekday() > 4:
+            print("Weekend. Skipping.")
+            sys.exit(0)
 
-    if not manual and now.hour != 9:
-        print(f"Wrong execution hour ({now.hour}). Skipping.")
-        sys.exit(0)
+        if not (9 <= now.hour < 10 or (now.hour == 10 and now.minute <= 30)):
+            print("Outside sending window. Skipping.")
+            sys.exit(0)
 
     print("Building menu message...")
     message = build_message()
